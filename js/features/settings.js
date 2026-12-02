@@ -1,6 +1,9 @@
 // 更多 → AI 設定 & 資料備份（匯出/匯入 JSON、Google Drive）。
 
-import { getApiKey, setApiKey, getDriveClientId, setDriveClientId } from '../config.js';
+import {
+  getApiKey, setApiKey, getDriveClientId, setDriveClientId,
+  getProxyUrl, setProxyUrl, getProxyToken, setProxyToken,
+} from '../config.js';
 import { exportSnapshot, importSnapshot } from '../core/storage.js';
 import { bus } from '../core/events.js';
 import { $ } from '../utils/dom.js';
@@ -11,14 +14,21 @@ const LAST_BACKUP_KEY = 'fitfit_last_drive_backup';
 
 export function initSettings() {
   $('set-api-key').value = getApiKey();
+  $('set-proxy-url').value = getProxyUrl();
+  $('set-proxy-token').value = getProxyToken();
   $('set-gdrive-id').value = getDriveClientId();
   $('import-file').addEventListener('change', handleImportFile);
   renderBackupStatus();
 }
 
+// Saves the whole AI 設定 card: API key and/or Worker proxy settings.
 export function saveAiKey() {
   setApiKey($('set-api-key').value.trim());
-  toast(getApiKey() ? '✓ API Key 已儲存（只存在此裝置）' : 'API Key 已清除');
+  setProxyUrl($('set-proxy-url').value.trim());
+  setProxyToken($('set-proxy-token').value.trim());
+  if (getProxyUrl()) toast('✓ 已儲存，AI 請求將透過代理');
+  else if (getApiKey()) toast('✓ API Key 已儲存（只存在此裝置）');
+  else toast('AI 設定已清除');
 }
 
 // ── JSON export / import ─────────────────────────────────

@@ -5,7 +5,7 @@ import { state } from '../core/state.js';
 import { bus } from '../core/events.js';
 import { $, esc, numVal } from '../utils/dom.js';
 import { compressImage, thumbnailFromDataUrl } from '../utils/image.js';
-import { analyzeFoodPhoto, hasApiKey } from '../services/ai.js';
+import { analyzeFoodPhoto, aiConfigured } from '../services/ai.js';
 import { buildBackground } from './background.js';
 import { recordFoodUse, addAlbumEntry } from './food.js';
 import { addXP } from './gamification.js';
@@ -64,8 +64,8 @@ async function handlePhoto(e) {
   preview.classList.add('show');
   $('cam-ph').style.display = 'none';
 
-  if (!hasApiKey()) {
-    showManualFallback('尚未設定 API Key（更多 → AI 設定），先手動輸入吧');
+  if (!aiConfigured()) {
+    showManualFallback('尚未設定 API Key 或代理（更多 → AI 設定），先手動輸入吧');
     return;
   }
 

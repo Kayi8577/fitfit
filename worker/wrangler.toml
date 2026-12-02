@@ -1,0 +1,8 @@
+name = "fitfit-ai"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+
+# Non-secret config. Secrets (ANTHROPIC_API_KEY, PROXY_TOKEN) are set with
+# `wrangler secret put <NAME>` or in the dashboard — never in this file.
+[vars]
+# ALLOWED_ORIGINS = "https://your-username.github.io"

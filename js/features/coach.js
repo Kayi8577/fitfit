@@ -8,7 +8,7 @@ import { bus } from '../core/events.js';
 import { $, esc } from '../utils/dom.js';
 import { dailyLast } from '../utils/health.js';
 import { dateKey, shortLabel } from '../utils/time.js';
-import { getCoachAdvice, hasApiKey } from '../services/ai.js';
+import { getCoachAdvice, aiConfigured } from '../services/ai.js';
 import { addXP } from './gamification.js';
 import { toast } from './feedback.js';
 
@@ -72,8 +72,8 @@ let running = false;
 export async function askCoach() {
   if (running) { toast('AI 正在回覆中...'); return; }
   const out = $('ai-out');
-  if (!hasApiKey()) {
-    out.innerHTML = '<div class="ai-msg loading">尚未設定 API Key — 請到「AI 設定」填入後再試</div>';
+  if (!aiConfigured()) {
+    out.innerHTML = '<div class="ai-msg loading">尚未設定 API Key 或代理 — 請到「AI 設定」填入後再試</div>';
     return;
   }
   running = true;

@@ -78,9 +78,15 @@ its `VERSION`.
 
 ## AI features (photo calories & coach)
 
-`js/services/ai.js` calls the Anthropic API. **The key is never stored in
-source code** — enter it in the app under 更多 → AI 設定. It is kept in this
-device's `localStorage` only and is excluded from exports and Drive backups.
+`js/services/ai.js` calls the Anthropic API. Two ways to enable it:
+
+1. **Cloudflare Worker proxy（建議）** — deploy the free Worker in
+   [`worker/`](worker/README.md), then enter its URL (and proxy token) under
+   更多 → AI 設定. The API key lives only on the Worker; nothing secret is
+   stored on devices, so this is the way to share the app with others.
+2. **Direct API key（個人使用）** — enter your key under 更多 → AI 設定.
+   **The key is never stored in source code** — it is kept in this device's
+   `localStorage` only and is excluded from exports and Drive backups.
 
 Notes:
 

@@ -1,6 +1,6 @@
 // FitFit service worker: precache the app shell, serve same-origin requests
 // stale-while-revalidate. Bump VERSION on every release to invalidate.
-const VERSION = 'fitfit-v2.1.0';
+const VERSION = 'fitfit-v2.2.0';
 
 const PRECACHE = [
   '.',

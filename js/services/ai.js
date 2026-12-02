@@ -1,26 +1,42 @@
 // Anthropic API client for the two AI features:
 // photo → nutrition analysis, and the personal coach.
 
-import { AI, getApiKey } from '../config.js';
+import { AI, getApiKey, getProxyUrl, getProxyToken } from '../config.js';
 import { clampNum } from '../utils/health.js';
 
-export function hasApiKey() {
-  return Boolean(getApiKey());
+// Normalizes a user-entered Worker URL into the full messages endpoint:
+// trailing slashes are dropped and /v1/messages appended once.
+export function normalizeProxyUrl(raw) {
+  const url = String(raw || '').trim().replace(/\/+$/, '');
+  if (!url) return '';
+  return url.endsWith('/v1/messages') ? url : url + '/v1/messages';
+}
+
+// AI features work with EITHER a proxy URL (key lives on the Worker)
+// or a local API key (direct browser calls, personal use only).
+export function aiConfigured() {
+  return Boolean(getProxyUrl() || getApiKey());
 }
 
 async function requestText(body) {
+  const proxyUrl = normalizeProxyUrl(getProxyUrl());
   const apiKey = getApiKey();
-  // Short-circuit: without a key the request is a guaranteed 401.
-  if (!apiKey) throw new Error('missing-key');
+  // Short-circuit: with neither route configured the request is doomed.
+  if (!proxyUrl && !apiKey) throw new Error('missing-key');
 
-  const res = await fetch(AI.endpoint, {
+  const headers = { 'Content-Type': 'application/json' };
+  if (proxyUrl) {
+    const token = getProxyToken();
+    if (token) headers['x-proxy-token'] = token;
+  } else {
+    headers['anthropic-version'] = AI.version;
+    headers['anthropic-dangerous-direct-browser-access'] = 'true';
+    headers['x-api-key'] = apiKey;
+  }
+
+  const res = await fetch(proxyUrl || AI.endpoint, {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'anthropic-version': AI.version,
-      'anthropic-dangerous-direct-browser-access': 'true',
-      'x-api-key': apiKey,
-    },
+    headers,
     body: JSON.stringify({ model: AI.model, ...body }),
   });
   if (!res.ok) throw new Error(`AI request failed: ${res.status}`);

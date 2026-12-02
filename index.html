@@ -277,8 +277,10 @@
   <div class="card">
     <div class="ct">AI 設定</div>
     <div class="fr"><label>API Key</label><input type="password" id="set-api-key" placeholder="sk-ant-…" autocomplete="off"></div>
+    <div class="fr"><label>代理 URL</label><input type="url" id="set-proxy-url" placeholder="https://….workers.dev（選填）" autocomplete="off"></div>
+    <div class="fr"><label>代理 Token</label><input type="password" id="set-proxy-token" placeholder="（選填）" autocomplete="off"></div>
     <button class="btn-s btn-sm" data-action="saveAiKey">儲存</button>
-    <div class="note">Key 只儲存在此裝置的瀏覽器中，不會進入備份或上傳到任何地方。填入後即可使用拍照識別與 AI 建議。</div>
+    <div class="note">二擇一：填 API Key（只存在此裝置，適合個人使用），或部署免費的 Cloudflare Worker 代理後填「代理 URL」— Key 放在雲端，裝置上不需要。做法見 repo 的 worker/README.md。兩者都不會進入備份。</div>
   </div>
 
   <div class="card">
